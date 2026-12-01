@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>version_2</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <!-- main.c compiled to WebAssembly; rebuild with:
+         emcc main.c -O2 -o sim.js --no-entry -sMODULARIZE -sEXPORT_NAME=createSim -sEXPORTED_FUNCTIONS=_init,_sim_seed,_sim_width,_sim_height,_sim_get,_sim_step -->
+    <script src="sim.js"></script>
+  </head>
+
+  <body>
+    <script src="sketch.js"></script>
+  </body>
+</html>

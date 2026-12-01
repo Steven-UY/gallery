@@ -1,0 +1,10 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* the canvas fills the window, so no scrollbars */
+  background: #000;
+}
+
+canvas {
+  display: block;
+}

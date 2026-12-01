@@ -2,16 +2,104 @@
     font-family: "jovie", sans-serif;
     font-weight: 400;
     font-style: normal;
+    font-size: 30px;
+}
+
+.medium-title{
+        font-family: "sets-grotesk-m", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 55px;
 }
 
 .big-title{
 font-family: "sets-grotesk-m", sans-serif;
 font-weight: 400;
 font-style: normal;
+font-size: 75px;
 }
 
 .top-level-box{
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.gallery-set{
+        display: grid;
+        column-gap: 12px;                         /* row spacing is added by script.js */
+        grid-auto-rows: 1px;                      /* tiny rows so each piece can take exactly its own height */
+        width: 100%;
+        max-width: 2500px;
+        grid-template-columns: repeat(6, 1fr);   /* finer grid, so cells can be 2, 3, 4 columns wide */
+        grid-auto-flow: dense;                    /* backfill gaps left by uneven cells */
+}
+
+.piece{
+        width: 100%;
+        aspect-ratio: var(--ratio, 16 / 9);       /* each piece can set its own shape */
+        grid-column: span var(--span, 2);         /* default: a third of the width */
+        align-self: start;                        /* keep each piece's own shape instead of stretching */
+        border: var(--border, none);              /* each piece can opt into a frame */
+        box-sizing: border-box;                   /* keep the border inside the cell's size */
+        position: relative;                       /* so a .caption can sit on top */
+}
+
+/* Hover caption: darkens the piece to 70% black and shows its text */
+.piece .caption{
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;                   /* title, then any smaller text under it */
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: 0;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.7);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;                     /* the sketch underneath still gets the mouse */
+}
+
+.caption .small-writing{
+        margin: 8px 0 0;                          /* sit close under the title */
+}
+
+.piece:hover .caption{
+        opacity: 1;
+}
+
+.piece img,
+.piece video{
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;                        /* fill the cell without stretching */
+}
+
+/* Phones and narrow windows: one piece per row, smaller titles */
+@media (max-width: 700px){
+        .gallery-set .piece{
+                grid-column: span 6 !important;   /* beats each piece's inline span */
+        }
+
+        .big-title{ font-size: 44px; }
+        .medium-title{ font-size: 32px; }
+        .small-writing{ font-size: 22px; }
+}
+
+.piece iframe{
+        border: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+}
+/* data-fit pieces: the sketch is drawn at full window size, then shrunk to fit (see script.js) */
+.piece[data-fit]{
+        overflow: hidden;                         /* clip the full-size iframe to the piece */
+}
+
+.piece[data-fit] iframe{
+        transform-origin: 0 0;
 }

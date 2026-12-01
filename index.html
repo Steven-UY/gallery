@@ -7,19 +7,94 @@
     <!-- Link external CSS file -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://use.typekit.net/ocq4yst.css">
-    <link rel="stylesheet" href="https://use.typekit.net/ocq4yst.css">
 </head>
 <body>
     <div class="top-level-box">
-        <h1 class="big-title">Steven on Canvas</h1>
-            <p class="small-writing">This website is created by hand, no templates or UI library, just me and, the craft of
-            writing code.</p>
-        <h2 class="big-title">Creative Coding</h2>
+        <h1 class="big-title">「The Gallery」</h1>
+        <h2 class="medium-title">黃 Steven Uy 黃</h2>
+        <div class="gallery-set">
+                <div class="piece" style="--span: 3;">
+                        <iframe
+                        src="sketches/漢字mosaic/index.html"
+                        title="漢字mosaic"
+                        loading="lazy">
+                        </iframe>
+                        <div class="caption medium-title">
+                                麗藍橋黃金菲花石月王了一。
+                                <p class="small-writing">#code</p>
+                        </div> <!-- shown on hover; same font and size as the h2 -->
+
+                </div>
+                <div class="piece" style="--span: 3; --ratio: 3 / 2;">
+                        <iframe
+                        src="sketches/burnteyes/index.html"
+                        title="burnteyes"
+                        loading="lazy">
+                        </iframe>
+                        <div class="caption medium-title">
+                                burnt eyes
+                                <p class="small-writing">#code #photography #writing</p>
+                        </div>
+                </div>
+                <div class="piece" style="--span: 3; --ratio: 3 / 2;">
+                        <iframe
+                        src="sketches/numgen/index.html"
+                        title="numgens"
+                        loading="lazy">
+                        </iframe>
+                        <div class="caption medium-title">
+                                numgen
+                                <p class="small-writing">#code #photo</p>
+                        </div>
+                </div>
+                <div class="piece" style="--span: 3; --ratio: 2314 / 1566;"> <!-- silverware.jpg's own shape, so nothing is cropped -->
+                        <img
+                        src="graphics/silverware.jpg"
+                        alt="silverware"
+                        loading="lazy">
+                        <div class="caption medium-title">
+                                silverware
+                                <p class="small-writing">#writing #graphicdesign</p>
+                        </div>
+                </div>
+                <div class="piece" style="--span: 3; --ratio: 3 / 2;"> <!-- pills.jpg's own shape -->
+                        <img
+                        src="graphics/pills.jpg"
+                        alt="pills"
+                        loading="lazy">
+                        <div class="caption medium-title">
+                                again
+                                <p class="small-writing">#writing #photography #graphicdesign</p>
+                        </div>
+                </div>
+                <div class="piece" style="--span: 3; --ratio: 1.8102;"> <
+                        <img
+                        src="images/redandblue.jpg"
+                        alt="bad"
+                        loading="lazy">
+                        <div class="caption medium-title">
+                                blue and red
+                                <p class="small-writing">#photography #graphicdesign</p>
+                        </div>
+                </div>
+                <div class="piece" style="--span: 6; --ratio: 21 / 9;"> 
+                        <video
+                        src="video/loops.mp4"
+                        poster="video/loops-poster.jpg"
+                        autoplay muted loop playsinline
+                        preload="metadata">
+                        </video>
+                        <div class="caption medium-title">
+                                luci
+                                <p class="small-writing">#video #writing</p>
+                        </div>
+                </div>
+
+        </div>
     <footer>
-        <p class="small-writing">Written with Code by a Human</p>
+        <p class="small-writing">Ideas of a 《Human》</p>
     </footer>
     </div>
-    <!-- Link external JavaScript file -->
     <script src="script.js"></script>
 </body>
 </html>
