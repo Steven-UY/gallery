@@ -1,22 +1,28 @@
+/* Whole-site scale. The site was designed while viewing it at 50% browser zoom,
+   so everything is multiplied by this to look the same at a normal 100%. */
+:root{
+        --zoom: 0.5;
+}
+
 .small-writing{
     font-family: "jovie", sans-serif;
     font-weight: 400;
     font-style: normal;
-    font-size: 30px;
+    font-size: calc(30px * var(--zoom));
 }
 
 .medium-title{
         font-family: "sets-grotesk-m", sans-serif;
         font-weight: 400;
         font-style: normal;
-        font-size: 55px;
+        font-size: calc(55px * var(--zoom));
 }
 
 .big-title{
 font-family: "sets-grotesk-m", sans-serif;
 font-weight: 400;
 font-style: normal;
-font-size: 75px;
+font-size: calc(75px * var(--zoom));
 }
 
 .top-level-box{
@@ -27,10 +33,10 @@ font-size: 75px;
 
 .gallery-set{
         display: grid;
-        column-gap: 12px;                         /* row spacing is added by script.js */
+        column-gap: calc(12px * var(--zoom));                      /* row spacing is added by script.js */
         grid-auto-rows: 1px;                      /* tiny rows so each piece can take exactly its own height */
         width: 100%;
-        max-width: 2500px;
+        max-width: calc(2500px * var(--zoom));
         grid-template-columns: repeat(6, 1fr);   /* finer grid, so cells can be 2, 3, 4 columns wide */
         grid-auto-flow: dense;                    /* backfill gaps left by uneven cells */
 }
@@ -63,7 +69,7 @@ font-size: 75px;
 }
 
 .caption .small-writing{
-        margin: 8px 0 0;                          /* sit close under the title */
+        margin: calc(8px * var(--zoom)) 0 0;                         /* sit close under the title */
 }
 
 .piece:hover .caption{
@@ -89,11 +95,19 @@ font-size: 75px;
         .small-writing{ font-size: 22px; }
 }
 
+/* Sketches are drawn at 1/zoom size, then shrunk back down, so their insides
+   (canvas, text) scale exactly like the rest of the page */
+.piece:has(iframe){
+        overflow: hidden;
+}
+
 .piece iframe{
         border: none;
         display: block;
-        width: 100%;
-        height: 100%;
+        width: calc(100% / var(--zoom));
+        height: calc(100% / var(--zoom));
+        transform: scale(var(--zoom));
+        transform-origin: 0 0;
 }
 /* data-fit pieces: the sketch is drawn at full window size, then shrunk to fit (see script.js) */
 .piece[data-fit]{

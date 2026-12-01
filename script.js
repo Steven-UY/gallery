@@ -1,6 +1,7 @@
 // Masonry for .gallery-set: each piece takes as many 1px rows as it is tall
 // (plus a gap), so a short piece no longer leaves empty space under it.
-const GAP = 12; // keep in step with column-gap in style.css
+const ZOOM = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zoom")) || 1; // from style.css
+const GAP = Math.round(12 * ZOOM); // keep in step with column-gap in style.css
 
 const layoutGallery = () => {
   document.querySelectorAll(".gallery-set .piece").forEach((piece) => {
@@ -16,7 +17,7 @@ const layoutGallery = () => {
 const fitFrames = () => {
   document.querySelectorAll(".gallery-set .piece[data-fit]").forEach((piece) => {
     const frame = piece.querySelector("iframe");
-    const designW = window.innerWidth;
+    const designW = window.innerWidth / ZOOM; // the window size at the reference zoom
     const scale = piece.clientWidth / designW;
     frame.style.width = `${designW}px`;
     frame.style.height = `${piece.clientHeight / scale}px`;
