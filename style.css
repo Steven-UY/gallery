@@ -93,6 +93,26 @@ font-size: calc(75px * var(--zoom));
         .big-title{ font-size: 44px; }
         .medium-title{ font-size: 32px; }
         .small-writing{ font-size: 22px; }
+
+        /* Draw sketches at their real size on phones, so they stay readable */
+        .gallery-set .piece iframe{
+                width: 100%;
+                height: 100%;
+                transform: none;
+        }
+
+        /* Phones can't hover: always show captions, as a strip along the bottom */
+        .gallery-set .piece .caption{
+                opacity: 1;
+                inset: auto 0 0 0;
+                padding: 8px 12px;
+                font-size: 20px;
+        }
+
+        .gallery-set .caption .small-writing{
+                margin-top: 2px;
+                font-size: 14px;
+        }
 }
 
 /* Sketches are drawn at 1/zoom size, then shrunk back down, so their insides
