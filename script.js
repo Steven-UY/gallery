@@ -32,3 +32,4 @@ const layout = () => {
 
 layout();
 window.addEventListener("resize", layout);
+document.fonts.ready.then(layout); // captions change height once the web fonts arrive
